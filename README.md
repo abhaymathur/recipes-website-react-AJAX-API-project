@@ -66,3 +66,9 @@ This section has moved here: https://facebook.github.io/create-react-app/docs/de
 ### `npm run build` fails to minify
 
 This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+## Setup
+
+Copy `.env.example` to `.env.local` and set `REACT_APP_API_KEY`locally. Never commit real keys.
+
+Create React App environment variables are embedded in the frontend bundle, so only a restricted/public key should be used client-side. A true secret needs a backend proxy.
+
