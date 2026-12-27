@@ -1,5 +1,4 @@
 import React, { Component } from "react";
-//import { recipeData } from "../data/tempDetails";
 import { Link } from "react-router-dom";
 
 export default class SingleRecipe extends Component {
@@ -14,12 +13,7 @@ export default class SingleRecipe extends Component {
   }
 
   async componentDidMount() {
-    // const url = `https://www.food2fork.com/api/get?key=${
-    //   process.env.REACT_APP_API_KEY
-    // }&rId=${this.state.id}`;
-    const url = `https://www.food2fork.com/api/get?key=839cebe4fcccea1db3e928ca4a470ee9&rId=${
-      this.state.id
-    }`;
+    const url = `https://www.food2fork.com/api/get?key=${process.env.REACT_APP_API_KEY}&rId=${this.state.id}`;
     try {
       const response = await fetch(url);
       const responseData = await response.json();
@@ -32,49 +26,40 @@ export default class SingleRecipe extends Component {
   render() {
     const {
       image_url,
-      ingredients,
+      publisher,
       publisher_url,
       source_url,
       title,
-      publisher
+      ingredients
     } = this.state.recipeData;
-
     if (this.state.loading) {
       return (
         <div className="container">
           <div className="row">
-            <div className="col text-center mt-5">
-              <h1 className="text-uppercase text-orange mx-auto my-auto">
-                LOADING PAGE...
-              </h1>
+            <div className="col-10 mx-auto col-md-6 my-3">
+              <h1 className="text-uppercase text-orange text-center">Loading...</h1>
             </div>
           </div>
         </div>
       );
     }
     return (
-      <div className="container">
-        <div className="row ">
+      <div className="container my-5">
+        <div className="row">
           <div className="col mt-16">
-            <Link
-              to="/recipes"
-              className="btn btn-warning text-capitaloize mt-3"
-            >
+            <Link to="/recipes" className="btn btn-warning text-capitalize">
               Back to recipes
             </Link>
           </div>
           <div className="col mt-16">
             <h4 className="text-uppercase">{title}</h4>
-            <h4 className="text-slanted text-orange text-capitalize">
+            <h4 className="text-slanted text-orange">
               provided by {publisher}
             </h4>
             <a className="btn btn-primary text-capitalize" href={publisher_url}>
               publisher webpage
             </a>
-            <a
-              className="btn btn-success text-capitalize ml-2"
-              href={source_url}
-            >
+            <a className="btn btn-success text-capitalize" href={source_url}>
               Recipe URL
             </a>
           </div>
@@ -84,11 +69,9 @@ export default class SingleRecipe extends Component {
             <img src={image_url} alt="food" />
           </div>
           <div className="col mt-16">
-            <ul className="list-group list-unstyled mt-5">
+            <ul className="list-group list-unstyled">
               {ingredients.map(item => (
-                <li className="list-group-item py-2 border pl-4 text-slanted">
-                  {item}
-                </li>
+                <li className="list-group-item">{item}</li>
               ))}
             </ul>
           </div>
