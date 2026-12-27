@@ -12,13 +12,8 @@ export default class Recipes extends Component {
   state = {
     recipeData: recipeData,
     current: "",
-    // url: `https://www.food2fork.com/api/search?key=${
-    //   process.env.REACT_APP_API_KEY
-    // }`,
-    url:
-      "https://www.food2fork.com/api/search?key=839cebe4fcccea1db3e928ca4a470ee9",
-    baseurl:
-      "https://www.food2fork.com/api/search?key=839cebe4fcccea1db3e928ca4a470ee9",
+    url: `https://www.food2fork.com/api/search?key=${process.env.REACT_APP_API_KEY}`,
+    baseurl: `https://www.food2fork.com/api/search?key=${process.env.REACT_APP_API_KEY}`,
     query: "&q=",
     error: ""
   };
@@ -28,25 +23,22 @@ export default class Recipes extends Component {
       const data = await fetch(this.state.url);
       const jsondata = await data.json();
       if (jsondata.recipes.length === 0) {
-        this.setState({
-          recipeData: {},
-
-          error: `Sorry, we do not have any cuisine related to that keyword. Please try something else, or click on the search button to view top 30 recipes.`
+        this.setState(() => {
+          return { error: "Sorry, but your search did not return any recipes, please search again" };
         });
       } else {
-        this.setState({
-          recipeData: jsondata.recipes,
-          error: ""
+        this.setState(() => {
+          return { recipeData: jsondata.recipes, error: "" };
         });
       }
     } catch (error) {
       console.log(error);
     }
   }
-
   componentDidMount() {
     this.getrecipe();
   }
+
   handleChange = e => {
     this.setState({
       current: e.target.value
@@ -56,32 +48,37 @@ export default class Recipes extends Component {
     e.preventDefault();
     const requested = this.state.current;
     this.setState(
-      {
-        url: this.state.baseurl + this.state.query + requested,
-        current: ""
+      () => {
+        return {
+          url: this.state.baseurl + this.state.query + requested,
+          current: ""
+        };
       },
-      () => this.getrecipe()
+      () => {
+        this.getrecipe();
+      }
     );
   };
   render() {
-    //console.log(this.state.allrecipedata);
     return (
-      <>
+      <React.Fragment>
         <Search
           current={this.state.current}
           handleChange={this.handleChange}
           handleSubmit={this.handleSubmit}
         />
         {this.state.error ? (
-          <div className="row">
-            <div className="col text-center mx-auto mt-5 text-orange mx-10 font-italic">
-              <h4>{this.state.error}</h4>
+          <div className="container">
+            <div className="row">
+              <div className="col-10 mx-auto text-center">
+                <h1 className="text-danger text-uppercase my-5">{this.state.error}</h1>
+              </div>
             </div>
           </div>
         ) : (
           <RecipeList recipeData={this.state.recipeData} />
         )}
-      </>
+      </React.Fragment>
     );
   }
 }
